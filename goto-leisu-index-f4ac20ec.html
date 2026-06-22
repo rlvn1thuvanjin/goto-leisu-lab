@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷速 · 主题介绍页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fce9d7 0%, #f7d9c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.6;
+            color: #2d2a24;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 248, 240, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.85rem 2rem;
+            border-radius: 60px;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 6px 20px rgba(150, 90, 50, 0.08);
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            color: #7a4b2b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5a3f2c;
+            font-weight: 450;
+            font-size: 0.95rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b9835a;
+            color: #3f2b1b;
+        }
+
+        /* 主卡片 */
+        .card {
+            background-color: #ffffff;
+            border-radius: 36px;
+            padding: 2.5rem 3rem;
+            box-shadow: 0 18px 40px -12px rgba(110, 70, 40, 0.2);
+            margin-bottom: 2.8rem;
+        }
+
+        /* hero 区域 */
+        .hero {
+            text-align: center;
+            padding: 1rem 0 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #623d22, #9b6e4c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #5b4a39;
+            max-width: 680px;
+            margin: 0 auto 1.2rem;
+            font-weight: 380;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #efe2d3;
+            padding: 0.4rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 450;
+            color: #4d3424;
+        }
+
+        /* 介绍段落 */
+        .intro-block {
+            margin: 2.2rem 0 1.8rem;
+            padding: 0 0.25rem;
+        }
+
+        .intro-block p {
+            margin-bottom: 1.1rem;
+            font-size: 1.02rem;
+        }
+
+        /* 三场景模块 (使用网格) */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .scene-card {
+            background: #fcf6ef;
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem 2rem;
+            transition: transform 0.2s, box-shadow 0.3s;
+            border: 1px solid rgba(200, 165, 135, 0.15);
+        }
+
+        .scene-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 28px -12px rgba(100, 65, 35, 0.18);
+        }
+
+        .scene-card h3 {
+            font-size: 1.35rem;
+            font-weight: 550;
+            color: #563e2a;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .scene-card p {
+            font-size: 0.96rem;
+            color: #4d3c2c;
+        }
+
+        /* 常见说明 (FAQ 摘要) */
+        .faq-summary {
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e7d6c5;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.5rem;
+            font-weight: 520;
+            color: #4c3626;
+            margin-bottom: 1.4rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.1rem;
+            padding-left: 0.5rem;
+        }
+
+        .faq-item strong {
+            display: inline-block;
+            font-weight: 550;
+            color: #563d28;
+            margin-right: 0.3rem;
+        }
+
+        .faq-item span {
+            color: #3d2f21;
+        }
+
+        .faq-item + .faq-item {
+            border-top: 1px dashed #e0cdba;
+            padding-top: 1rem;
+        }
+
+        /* 链接按钮风格 (嵌入句子内) */
+        .inline-link {
+            color: #945d36;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.1rem 0.3rem;
+            border-radius: 30px;
+            transition: background 0.2s, color 0.2s;
+            background: transparent;
+        }
+
+        .inline-link:hover {
+            background: #ead9c7;
+            color: #3f2b1a;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.8rem 0 0.8rem;
+            font-size: 0.9rem;
+            color: #6d5a48;
+            border-top: 1px solid rgba(130, 90, 60, 0.12);
+            width: 100%;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .scenes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card {
+                padding: 2rem 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 0.6rem;
+                padding: 1rem 1.2rem;
+                border-radius: 40px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem 1.5rem;
+            }
+
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.2rem;
+                border-radius: 28px;
+            }
+
+            .faq-item {
+                padding-left: 0.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-brand">◈ 主题索引</div>
+        <ul class="nav-links">
+            <li><a href="#intro">背景</a></li>
+            <li><a href="#scenes">场景</a></li>
+            <li><a href="#faq">说明</a></li>
+        </ul>
+    </nav>
+
+    <!-- 核心内容卡片 -->
+    <div class="card">
+        <!-- hero 简介 -->
+        <div class="hero">
+            <h1>关于「雷速」</h1>
+            <p>一个围绕内容节奏与信息组织的轻量主题，<br>关注如何让表达更清晰、归拢更有条理。</p>
+            <div class="tagline">整理 · 场景 · 衔接</div>
+        </div>
+
+        <!-- 介绍区块 -->
+        <div class="intro-block" id="intro">
+            <p>
+                「雷速」这个词所承载的方向，并不是追求急速或瞬时的响应，而是指信息在流动中保持一种干净、连贯的步调。
+                在写作、文档编排或日常知识管理里，我们常常遇到材料零散、重点被稀释的情况。
+            </p>
+            <p>
+                这个页面正是围绕这样的主题展开：如何把零散的内容聚拢成可用的模块，如何让读者在浏览时自然抓住主干。
+                无论你是在整理项目说明、搭建个人笔记，还是梳理一个想法，找到合适的结构都能让信息更有重量。
+            </p>
+        </div>
+
+        <!-- 三个场景模块 -->
+        <h2 style="font-weight: 480; color: #4f3825; margin-top: 1rem; font-size: 1.4rem;">常见应用场景</h2>
+        <div class="scenes-grid" id="scenes">
+            <div class="scene-card">
+                <h3>📋 文档提纲</h3>
+                <p>撰写长文或报告时，先用模块化的方式搭出骨架。每个章节围绕一个核心句展开，避免段落过度缠绕，让修改也有清晰的边界。</p>
+            </div>
+            <div class="scene-card">
+                <h3>🗂️ 知识卡片</h3>
+                <p>把复杂概念拆成独立的说明单元，每张卡片只讲一个要点。之后按主题串联，既适合复习也方便分享给他人。</p>
+            </div>
+            <div class="scene-card">
+                <h3>🧩 界面文案</h3>
+                <p>产品中的提示、引导或功能介绍，用短句和明确的层级来传递。减少用户的阅读负担，让每一步操作都对应清楚的理由。</p>
+            </div>
+        </div>
+
+        <!-- 常见说明 (FAQ 摘要) -->
+        <div class="faq-summary" id="faq">
+            <h2>一些常见说明</h2>
+
+            <div class="faq-item">
+                <strong>为什么强调「节奏」而不是速度？</strong>
+                <span>信息的接收需要时间与停顿。好的节奏让重点突出，让浏览者可以随时暂停、回顾，而不是被推着向前。</span>
+            </div>
+            <div class="faq-item">
+                <strong>这个页面和雷速是什么关系？</strong>
+                <span>本页是围绕关键词主题整理的一份说明页，你可以把它看作一个结构示例。关于更具体的主题内容，可参考 <a href="https://goto-leisu.com" class="inline-link">雷速</a> 站点上的详细信息。</span>
+            </div>
+            <div class="faq-item">
+                <strong>是否需要特殊工具才能使用这种组织方式？</strong>
+                <span>不需要。用最简单的文档工具、记事本甚至纸笔都可以。重点在于先区分核心观点与支撑细节，再根据场景决定排列顺序。</span>
+            </div>
+            <div class="faq-item">
+                <strong>内容长度是否有建议？</strong>
+                <span>根据主题和受众调整。一般来说，每个独立模块保持在 50–120 字之间比较容易被记住。如果需要更深入，可以用链接或附录展开。</span>
+            </div>
+        </div>
+
+        <!-- 一个融入句子的链接 (满足 a 标签指向且可见文本严格等于「雷速」) -->
+        <p style="margin-top: 1.8rem; font-size: 0.98rem; color: #574433; background: #f7ede2; padding: 0.8rem 1.2rem; border-radius: 60px;">
+            ℹ️ 如果你对这个主题的原始材料或更完整的归档感兴趣，可以前往 <a href="https://goto-leisu.com" class="inline-link">雷速</a> 查阅更多整理示例与说明。
+        </p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        内容基于主题整理 · 示例页面
+    </div>
+</div>
+</body>
+</html>
